@@ -32,7 +32,7 @@ const programme: { day: string; date: string; sessions: Session[] }[] = [
         description: "Skills, recruitment and career pathways.",
         moderator: "Moderator: Joe Osborne",
         speakers:
-          "Carol Nolan (HRI), Dr Ciara Losty (South East Technological University), Ado McGuinness (IRTA) and Ruth Flood",
+          "Elaine Burke (HRI), Dr Ciara Losty (South East Technological University), Ado McGuinness (IRTA) and Ruth Flood",
       },
       {
         time: "11:30–12:30",
@@ -44,7 +44,7 @@ const programme: { day: string; date: string; sessions: Session[] }[] = [
       { time: "12:30–13:00", title: "Lunch & Networking" },
       {
         time: "13:00–14:00",
-        title: "Nutrition",
+        title: "Breeding & Racing nutrition and supplements with Connolly’s RED MILLS",
         expoDen: true,
       },
       {
@@ -60,6 +60,7 @@ const programme: { day: string; date: string; sessions: Session[] }[] = [
         time: "16:00–16:45",
         title: "Finance and Insurance",
         description: "Speakers from NFP, SC Dunne and Howden Insurance.",
+        moderator: "Moderator: Emmett McNamara",
         expoDen: true,
       },
       {
@@ -93,7 +94,7 @@ const programme: { day: string; date: string; sessions: Session[] }[] = [
           "A discussion on the current state and future of Flat breeding.",
         moderator: "Moderator: Bernard Condren",
         speakers:
-          "Ed Sackville, Paul McCartan, Brendan Hayes and a Next Generation breeder",
+          "Alex Elliott, Paul McCartan, Brendan Hayes and a Next Generation breeder",
       },
       {
         time: "12:30–13:30",
@@ -130,7 +131,7 @@ const programme: { day: string; date: string; sessions: Session[] }[] = [
         description:
           "Perspectives from the next generation of the industry.",
         speakers:
-          "Barry Kennedy, Aoife Boland, Ross O’Mahoney, Timmy Love and Orla Hassett",
+          "Barry Kennedy, Aoife Boland, Ross O’Mahony, Timmy Love and Orla Hassett",
       },
     ],
   },
@@ -148,11 +149,11 @@ function SessionCard({ session }: { session: Session }) {
         </div>
         <div className="min-w-0 flex-1">
           <div className="mb-2 flex flex-wrap items-center gap-2">
-            {session.expoDen && (
-              <span className="rounded-full bg-[#C25B29]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#A4471E]">
-                Weatherbys Marquee Stage
-              </span>
-            )}
+            <span className="rounded-full bg-[#C25B29]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#A4471E]">
+              {session.expoDen
+                ? "Weatherbys Marquee Stage"
+                : "Connolly’s RED MILLS Main Stage"}
+            </span>
           </div>
           <h3 className="text-xl font-semibold leading-snug text-text-primary sm:text-2xl">
             {session.title}
