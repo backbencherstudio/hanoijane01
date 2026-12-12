@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CalendarDays, Clock3, Users } from "lucide-react";
+import ExpoRegistrationButton from "@/components/ui/ExpoRegistrationButton";
 
 export const metadata: Metadata = {
   title: "Programme | ITBA Expo 2027",
@@ -203,6 +204,7 @@ export default function ProgrammePage() {
               thoroughbred and equine industry.
             </p>
             <div className="mt-7 flex flex-wrap justify-center gap-3">
+              <ExpoRegistrationButton />
               {programme.map((day, index) => (
                 <a
                   key={day.day}
