@@ -12,7 +12,7 @@ export interface Notification {
   type: "Booking" | "Payment" | "Reminder" | "Update";
 }
 
-export const notifications: Notification[] = [
+const notifications: Notification[] = [
   {
     id: 1,
     title: "Booking Confirmed",
