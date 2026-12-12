@@ -1,5 +1,7 @@
 import React from "react";
 import ButtonGroup from "../ui/ButtonGroup";
+import ExpoRegistrationButton from "@/components/ui/ExpoRegistrationButton";
+import { EXPO_DATE_LABEL } from "@/lib/exhibition-dates";
 
 const Banner = () => {
   const stats = [
@@ -32,10 +34,14 @@ const Banner = () => {
             Supported by The Irish Field
           </p>
           <p className="text-xs lg:text-lg xl:text-xl mb-5 lg:mb-10">
-            Browse available exhibition stands, select your preferred location,
-            complete bookings online, and manage everything from one platform.
+            {EXPO_DATE_LABEL} at Goffs, Co. Kildare
           </p>
-          <ButtonGroup pathName="/exhibition-map" className="px-6">View Floor Map</ButtonGroup>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <ExpoRegistrationButton />
+            <ButtonGroup pathName="/exhibition-map" className="px-6">
+              View Floor Map
+            </ButtonGroup>
+          </div>
         </div>
       </div>
 
