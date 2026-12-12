@@ -3,72 +3,18 @@
 import { CalendarDays, MapPin, Users } from "lucide-react";
 import { FiGrid } from "react-icons/fi";
 import { useGetExhibitionMapQuery } from "@/src/redux/api/exhibition/exhibitionApi";
-
-const getOrdinalSuffix = (day: number) => {
-  if (day >= 11 && day <= 13) return "th";
-  switch (day % 10) {
-    case 1:
-      return "st";
-    case 2:
-      return "nd";
-    case 3:
-      return "rd";
-    default:
-      return "th";
-  }
-};
-
-const formatEventDate = (
-  startedAt?: string,
-  endedAt?: string,
-): React.ReactNode => {
-  if (!startedAt || !endedAt) {
-    return (
-      <>
-        Jan 8<sup>th</sup>-9<sup>th</sup> 2027
-      </>
-    );
-  }
-  const start = new Date(startedAt);
-  const end = new Date(endedAt);
-
-  const startMonth = start.toLocaleDateString("en-US", { month: "short" });
-  const startDay = start.getDate();
-  const startSuffix = getOrdinalSuffix(startDay);
-
-  const endMonth = end.toLocaleDateString("en-US", { month: "short" });
-  const endDay = end.getDate();
-  const endSuffix = getOrdinalSuffix(endDay);
-
-  const year = start.getFullYear();
-
-  if (startMonth === endMonth) {
-    return (
-      <>
-        {startMonth} {startDay}
-        <sup>{startSuffix}</sup>-{endDay}
-        <sup>{endSuffix}</sup> {year}
-      </>
-    );
-  }
-
-  return (
-    <>
-      {startMonth} {startDay}
-      <sup>{startSuffix}</sup> – {endMonth} {endDay}
-      <sup>{endSuffix}</sup> {year}
-    </>
-  );
-};
+import {
+  EXPO_DATE_LABEL,
+  formatExhibitionDateRange,
+} from "@/lib/exhibition-dates";
 
 export default function EventDetails() {
   const { data } = useGetExhibitionMapQuery(null);
   const exhibition = data?.data;
 
-  const eventDateTitle = formatEventDate(
-    exhibition?.startedAt,
-    exhibition?.endedAt,
-  );
+  const eventDateTitle =
+    formatExhibitionDateRange(exhibition?.startedAt, exhibition?.endedAt) ??
+    EXPO_DATE_LABEL;
 
   const eventCards = [
     {

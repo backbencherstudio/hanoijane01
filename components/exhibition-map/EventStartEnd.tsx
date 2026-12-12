@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import { useGetExhibitionMapQuery } from "@/src/redux/api/exhibition/exhibitionApi";
+import { formatExhibitionDateRange } from "@/lib/exhibition-dates";
 
 const getOrdinalSuffix = (day: number) => {
   if (day >= 11 && day <= 13) return "th";
@@ -26,19 +27,6 @@ const formatDate = (dateString: string) => {
   return `${weekday} ${month} ${day}${getOrdinalSuffix(day)} ${year}`;
 };
 
-const formatEventRange = (startedAt: string, endedAt: string) => {
-  const start = new Date(startedAt);
-  const end = new Date(endedAt);
-
-  const startMonth = start.toLocaleDateString("en-US", { month: "short" });
-  const startDay = start.getDate();
-  const endMonth = end.toLocaleDateString("en-US", { month: "short" });
-  const endDay = end.getDate();
-  const year = start.getFullYear();
-
-  return `${startMonth} ${startDay} – ${endMonth} ${endDay}, ${year}`;
-};
-
 const EventStartEnd = () => {
   const { data, isLoading } = useGetExhibitionMapQuery(null, {
     refetchOnMountOrArgChange: true,
@@ -49,12 +37,15 @@ const EventStartEnd = () => {
     return null;
   }
 
-  const eventRange = formatEventRange(exhibition.startedAt, exhibition.endedAt);
+  const eventRange = formatExhibitionDateRange(
+    exhibition.startedAt,
+    exhibition.endedAt,
+  );
   const bookingDeadline = formatDate(exhibition.bookingEndedAt);
 
   return (
     <p>
-      {eventRange} · Booking deadline: {bookingDeadline}
+      {eventRange && `${eventRange} · `}Booking deadline: {bookingDeadline}
     </p>
   );
 };
